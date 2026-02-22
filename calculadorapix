@@ -1,0 +1,33 @@
+from flask import Flask, request, render_template_string
+
+app = Flask(__name__)
+
+HTML = """
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Somador Online</title>
+</head>
+<body>
+    <h1>Calculadora de Soma</h1>
+    <form method="POST">
+        <input type="number" step="any" name="numero" required>
+        <button type="submit">Adicionar</button>
+    </form>
+    <h2>Total: {{ total }}</h2>
+</body>
+</html>
+"""
+
+total = 0
+
+@app.route("/", methods=["GET", "POST"])
+def home():
+    global total
+    if request.method == "POST":
+        numero = float(request.form["numero"])
+        total += numero
+    return render_template_string(HTML, total=total)
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=10000)
